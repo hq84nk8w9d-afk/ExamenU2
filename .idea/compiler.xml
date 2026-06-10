@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="ms-ca-recursos" />
+        <module name="ms-ca-mensajes" />
+        <module name="ms-ca-config" />
+        <module name="ms-ca-personas" />
+        <module name="ms-ca-solicitudes" />
+        <module name="ms-ca-edge" />
+        <module name="ms-ca-penalidades" />
+        <module name="ms-ca-discovery" />
+        <module name="ms-ca-agendamiento" />
+      </profile>
+    </annotationProcessing>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="ms-ca-agendamiento" options="-parameters" />
+      <module name="ms-ca-config" options="-parameters" />
+      <module name="ms-ca-discovery" options="-parameters" />
+      <module name="ms-ca-edge" options="-parameters" />
+      <module name="ms-ca-mensajes" options="-parameters" />
+      <module name="ms-ca-penalidades" options="-parameters" />
+      <module name="ms-ca-personas" options="-parameters" />
+      <module name="ms-ca-recursos" options="-parameters" />
+      <module name="ms-ca-solicitudes" options="-parameters" />
+    </option>
+  </component>
+</project>

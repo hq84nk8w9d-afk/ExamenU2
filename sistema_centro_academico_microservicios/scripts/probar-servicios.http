@@ -1,0 +1,40 @@
+### Crear persona
+POST http://localhost:8090/personas
+Content-Type: application/json
+
+{
+  "nombres": "Luis",
+  "apellidos": "Ramos",
+  "correo": "luis@instituto.edu",
+  "clave": "123456",
+  "rol": "ESTUDIANTE"
+}
+
+### Crear recurso
+POST http://localhost:8090/recursos
+Content-Type: application/json
+
+{
+  "codigoInterno": "PROY-001",
+  "nombre": "Proyector Epson",
+  "tipo": "EQUIPO",
+  "ubicacion": "Laboratorio A",
+  "stockTotal": 5,
+  "stockDisponible": 5
+}
+
+### Crear solicitud
+POST http://localhost:8090/solicitudes
+Content-Type: application/json
+
+{
+  "idPersona": 1,
+  "fechaCompromiso": "2026-06-20",
+  "detalles": [
+    {
+      "idRecurso": 1,
+      "cantidad": 1,
+      "observacion": "Uso en exposición"
+    }
+  ]
+}

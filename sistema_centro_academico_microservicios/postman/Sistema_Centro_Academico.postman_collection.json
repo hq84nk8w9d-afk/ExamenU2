@@ -1,0 +1,147 @@
+{
+  "info": {
+    "name": "Sistema Centro Academico - Microservicios",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "gateway",
+      "value": "http://localhost:8090"
+    }
+  ],
+  "item": [
+    {
+      "name": "Crear persona",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{gateway}}/personas",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nombres\": \"Luis\", \"apellidos\": \"Ramos\", \"correo\": \"luis@instituto.edu\", \"clave\": \"123456\", \"rol\": \"ESTUDIANTE\"}"
+        }
+      }
+    },
+    {
+      "name": "Login persona",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{gateway}}/personas/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"correo\": \"luis@instituto.edu\", \"clave\": \"123456\"}"
+        }
+      }
+    },
+    {
+      "name": "Crear recurso",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{gateway}}/recursos",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"codigoInterno\": \"PROY-001\", \"nombre\": \"Proyector Epson\", \"tipo\": \"EQUIPO\", \"ubicacion\": \"Laboratorio A\", \"stockTotal\": 5, \"stockDisponible\": 5}"
+        }
+      }
+    },
+    {
+      "name": "Listar recursos",
+      "request": {
+        "method": "GET",
+        "url": "{{gateway}}/recursos"
+      }
+    },
+    {
+      "name": "Crear solicitud",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{gateway}}/solicitudes",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"idPersona\": 1, \"fechaCompromiso\": \"2026-06-20\", \"detalles\": [{\"idRecurso\": 1, \"cantidad\": 1, \"observacion\": \"Uso en exposici\\u00f3n\"}]}"
+        }
+      }
+    },
+    {
+      "name": "Devolver solicitud",
+      "request": {
+        "method": "PUT",
+        "url": "{{gateway}}/solicitudes/1/devolver"
+      }
+    },
+    {
+      "name": "Crear reserva",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{gateway}}/reservas",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"idPersona\": 1, \"idRecurso\": 1, \"fechaInicio\": \"2026-06-20T10:00:00\", \"fechaFin\": \"2026-06-20T12:00:00\", \"motivo\": \"Taller acad\\u00e9mico\"}"
+        }
+      }
+    },
+    {
+      "name": "Crear penalidad",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{gateway}}/penalidades",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"idPersona\": 1, \"idSolicitud\": 1, \"monto\": 10.0, \"motivo\": \"Retraso en devoluci\\u00f3n\"}"
+        }
+      }
+    },
+    {
+      "name": "Enviar mensaje",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{gateway}}/mensajes",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"idPersona\": 1, \"destino\": \"luis@instituto.edu\", \"asunto\": \"Recordatorio\", \"contenido\": \"Recuerde devolver el equipo asignado.\"}"
+        }
+      }
+    }
+  ]
+}

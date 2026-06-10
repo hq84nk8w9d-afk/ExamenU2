@@ -1,0 +1,42 @@
+server:
+  port: 8090
+
+spring:
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        - id: personas-route
+          uri: lb://ms-ca-personas
+          predicates:
+            - Path=/personas/**
+        - id: recursos-route
+          uri: lb://ms-ca-recursos
+          predicates:
+            - Path=/recursos/**,/categorias/**
+        - id: solicitudes-route
+          uri: lb://ms-ca-solicitudes
+          predicates:
+            - Path=/solicitudes/**
+        - id: agendamiento-route
+          uri: lb://ms-ca-agendamiento
+          predicates:
+            - Path=/reservas/**
+        - id: penalidades-route
+          uri: lb://ms-ca-penalidades
+          predicates:
+            - Path=/penalidades/**
+        - id: mensajes-route
+          uri: lb://ms-ca-mensajes
+          predicates:
+            - Path=/mensajes/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+  instance:
+    prefer-ip-address: true
